@@ -1,0 +1,4 @@
+Contact: mailto:yessinemahdi0@gmail.com
+Preferred-Languages: en, fr, ar
+Canonical: https://yessine-mahdi-portfolio.netlify.app/.well-known/security.txt
+Policy: https://github.com/yessinemahdi07/yessine-mahdi-portfolio
