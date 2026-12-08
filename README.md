@@ -4,7 +4,7 @@ A dependency-free personal portfolio built with semantic HTML, CSS and vanilla J
 
 ## Live site
 
-https://yessine-mahdi-portfolio.netlify.app
+https://yessinemahdi07.github.io/yessine-mahdi-portfolio/
 
 ## Stack and design
 
@@ -25,7 +25,7 @@ Then open `http://localhost:8000`.
 
 ## Deploy
 
-Netlify publishes the repository root (`.`) without a build command, as configured in `netlify.toml`. The GitHub Actions workflow runs the static checks on pushes and pull requests.
+GitHub Pages deploys the repository root on pushes to `main` through `.github/workflows/deploy.yml`. The CI workflow runs the static checks on pushes and pull requests. `netlify.toml` remains available for a separate Netlify deployment.
 
 ## Security and content
 
