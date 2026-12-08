@@ -1,0 +1,36 @@
+# Yessine Mahdi — Portfolio
+
+A dependency-free personal portfolio built with semantic HTML, CSS and vanilla JavaScript.
+
+## Live site
+
+https://yessine-mahdi-portfolio.netlify.app
+
+## Stack and design
+
+- One static HTML page with local photo and CV assets; no build step or runtime framework.
+- White editorial layout with violet accents, cool blue and mint section tints, and Fraunces / Inter / JetBrains Mono with system fallbacks.
+- Seven interface languages (English, French, German, Swedish, Norwegian, Dutch and Arabic with RTL layout).
+- Scroll reveals, counters and hover states respect `prefers-reduced-motion`; keyboard focus is visible.
+- Email actions open a Gmail compose window. CV actions download the supplied PDF.
+
+## Run locally
+
+```powershell
+python -m http.server 8000
+python tests/check.py
+```
+
+Then open `http://localhost:8000`.
+
+## Deploy
+
+Netlify publishes the repository root (`.`) without a build command, as configured in `netlify.toml`. The GitHub Actions workflow runs the static checks on pushes and pull requests.
+
+## Security and content
+
+- No API keys, credentials or server-side secrets are required.
+- Personal contact details and the CV are intentionally part of the public portfolio.
+- IELTS and DELF are listed as planned, not completed.
+- LiveYours is described as a personal, single-user prototype; its status notes should remain accurate.
+- Translations are machine-assisted; native-speaker review is recommended.
