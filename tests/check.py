@@ -50,5 +50,22 @@ if re.search(r"(api[_-]?key|secret|password)\s*[:=]", html, re.I):
 if html.count("<html") != 1 or "</html>" not in html:
     errs.append("malformed html")
 
+for must in [
+    'id="formation"', 'class="language-meter"', 'class="brand-mark"',
+    'id="work-together"', 'data-i="formTitle"', 'data-i="workTitle"',
+    'Lycée Fadhel Ben Achour', 'ISI Gabès', 'ESPRIT',
+]:
+    if must not in html:
+        errs.append(f"missing portfolio section or detail: {must}")
+if 'data-n="2">2' not in html:
+    errs.append("experience stat should render its value before JavaScript")
+if 'aria-valuenow="75"' not in html:
+    errs.append("language proficiency bars need accessible values")
+if match:
+    for lang in ["en", "fr", "de", "sv", "no", "nl", "ar"]:
+        for key in ["formTitle", "workTitle", "formEsprit", "formIsi", "formBac"]:
+            if not translations.get(lang, {}).get(key):
+                errs.append(f"missing {key} translation for {lang}")
+
 print("\n".join(errs) or "all checks passed")
 sys.exit(1 if errs else 0)

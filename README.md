@@ -11,6 +11,7 @@ https://yessinemahdi07.github.io/yessine-mahdi-portfolio/
 - One static HTML page with local photo and CV assets; no build step or runtime framework.
 - White editorial layout with violet accents, cool blue and mint section tints, and Fraunces / Inter / JetBrains Mono with system fallbacks.
 - Seven interface languages (English, French, German, Swedish, Norwegian, Dutch and Arabic with RTL layout).
+- Profile, education timeline, language proficiency meters, project tool marks and a collaboration/contact close.
 - Scroll reveals, counters and hover states respect `prefers-reduced-motion`; keyboard focus is visible.
 - Email actions open a Gmail compose window. CV actions download the supplied PDF.
 
