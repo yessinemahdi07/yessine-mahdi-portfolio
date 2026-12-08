@@ -6,6 +6,8 @@ A dependency-free personal portfolio built with semantic HTML, CSS and vanilla J
 
 https://yessinemahdi07.github.io/yessine-mahdi-portfolio/
 
+Netlify production site: https://yessine-mahdi-portfolio.netlify.app/
+
 ## Stack and design
 
 - One static HTML page with local photo and CV assets; no build step or runtime framework.
