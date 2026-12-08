@@ -51,7 +51,7 @@ if html.count("<html") != 1 or "</html>" not in html:
     errs.append("malformed html")
 
 for must in [
-    'id="formation"', 'class="language-meter"', 'class="brand-mark"',
+    'id="formation"', 'class="language-meter"', 'class="domain-chip"',
     'id="work-together"', 'data-i="formTitle"', 'data-i="workTitle"',
     'Lycée Fadhel Ben Achour', 'ISI Gabès', 'ESPRIT',
 ]:
@@ -59,13 +59,40 @@ for must in [
         errs.append(f"missing portfolio section or detail: {must}")
 if 'data-n="2">2' not in html:
     errs.append("experience stat should render its value before JavaScript")
+if 'data-n="9">9' not in html or '"s2":"credentials linked"' not in html:
+    errs.append("credential count should match the nine linked credential records")
 if 'aria-valuenow="75"' not in html:
     errs.append("language proficiency bars need accessible values")
 if match:
     for lang in ["en", "fr", "de", "sv", "no", "nl", "ar"]:
-        for key in ["formTitle", "workTitle", "formEsprit", "formIsi", "formBac"]:
+        for key in ["formTitle", "workTitle", "formEsprit", "formIsi", "formBac", "focusCyber", "focusCloud", "focusAI", "viewBadge", "loginRequired"]:
             if not translations.get(lang, {}).get(key):
                 errs.append(f"missing {key} translation for {lang}")
+
+credential_urls = [
+    "5e30364e-25b0-4ed4-b3c5-86ffd8444274",
+    "6ae9eae6f88c7cc4d40a49cb",
+    "f359009b00a1863c",
+    "downloadown=1",
+    "188F87D63C0E5BE823B31463896D47C3AA630686A13D1438755755C4276DAF0A",
+    "1542ffc3-0613-4696-ba15-023a379be284",
+    "1d0cf0ac-eda5-4aa2-b08f-b439c55a953c",
+    "5d2d4ab3-5ca8-40f5-9694-a805b19b87e0",
+    "1f1fc530-7296-4a9e-8bd8-ec3306547cee",
+]
+for credential_url in credential_urls:
+    if credential_url not in html:
+        errs.append(f"missing credential link: {credential_url}")
+for badge in ["aws-academy-cloud-security", "cisco-ethical-hacker", "cisco-cyberops-associate", "cisco-junior-cybersecurity-analyst", "cisco-cybersecurity-defense-analyst", "oracle-oci-ai-foundations"]:
+    if not (root / "assets" / "badges" / f"{badge}.png").is_file():
+        errs.append(f"missing credential artwork: {badge}")
+if ".cc{display:flex;flex-wrap:nowrap" not in html:
+    errs.append("hero contact details should stay on one horizontal row")
+for mark in ['assets/logos/cisco.svg', 'assets/logos/splunk.svg', 'assets/logos/n8n.svg', 'assets/badges/aws-academy-cloud-security.png', 'assets/badges/oracle-oci-ai-foundations.png']:
+    if f'<img src="{mark}" alt="">' not in html:
+        errs.append(f"missing relevant hero badge or platform mark: {mark}")
+if "overflow-x:auto;width:100%;min-width:0" not in html:
+    errs.append("hero contact row should scroll horizontally on narrow screens")
 
 print("\n".join(errs) or "all checks passed")
 sys.exit(1 if errs else 0)
