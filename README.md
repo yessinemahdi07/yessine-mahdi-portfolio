@@ -13,7 +13,7 @@ https://yessinemahdi07.github.io/yessine-mahdi-portfolio/
 - Seven interface languages (English, French, German, Swedish, Norwegian, Dutch and Arabic with RTL layout).
 - Profile, education timeline, language proficiency meters, project tool marks and a collaboration/contact close.
 - Cybersecurity, cloud and AI focus areas; local SVG platform marks and linked credential cards with issuer badge artwork.
-- Brand marks in `assets/logos/` are adapted from Simple Icons; brand names and marks remain the property of their owners. Badge images are issuer artwork and link to the corresponding credential pages.
+- Brand marks in `assets/logos/` come from Simple Icons or upstream project repositories; brand names and marks remain the property of their owners. Badge images are issuer artwork and link to the corresponding credential pages.
 - Scroll reveals, counters and hover states respect `prefers-reduced-motion`; keyboard focus is visible.
 - Email actions open a Gmail compose window. CV actions download the supplied PDF.
 

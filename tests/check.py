@@ -26,7 +26,7 @@ if not match:
 else:
     translations = json.loads(match.group(1))
     for lang in ["en", "fr", "de", "sv", "no", "nl", "ar"]:
-        for key in ["k1d", "k2d", "k3d", "k4d", "k5", "k5d"]:
+        for key in ["k1d", "k2d", "k3d", "k4d", "k5", "k5d", "sDegree", "commEyebrow", "n9", "ft"]:
             if not translations.get(lang, {}).get(key):
                 errs.append(f"missing {key} translation for {lang}")
 
@@ -52,15 +52,19 @@ if html.count("<html") != 1 or "</html>" not in html:
 
 for must in [
     'id="formation"', 'class="language-meter"', 'class="domain-chip"',
-    'id="work-together"', 'data-i="formTitle"', 'data-i="workTitle"',
+    'id="work-together"', 'id="communication"', 'data-i="commEyebrow"', 'data-i="formTitle"', 'data-i="workTitle"',
     'Lycée Fadhel Ben Achour', 'ISI Gabès', 'ESPRIT',
 ]:
     if must not in html:
         errs.append(f"missing portfolio section or detail: {must}")
 if 'data-n="2">2' not in html:
     errs.append("experience stat should render its value before JavaScript")
-if 'data-n="9">9' not in html or '"s2":"credentials linked"' not in html:
-    errs.append("credential count should match the nine linked credential records")
+if 'data-n="4">4' not in html:
+    errs.append("language stat should render four before JavaScript")
+if 'Bac+5' not in html or 'data-i="sDegree"' not in html:
+    errs.append("education stat should identify the engineering degree in progress")
+if 'data-n="9">9' in html or '"s2"' in html:
+    errs.append("certificate count should not appear in profile stats")
 if 'aria-valuenow="75"' not in html:
     errs.append("language proficiency bars need accessible values")
 if match:
@@ -93,6 +97,25 @@ for mark in ['assets/logos/cisco.svg', 'assets/logos/splunk.svg', 'assets/logos/
         errs.append(f"missing relevant hero badge or platform mark: {mark}")
 if "overflow-x:auto;width:100%;min-width:0" not in html:
     errs.append("hero contact row should scroll horizontally on narrow screens")
+section_order = [html.index(f'<section id="{section}"') for section in ["expertise", "experience", "formation"]]
+if section_order != sorted(section_order):
+    errs.append("section order should be What I do, experience, then education")
+nav_order = [html.index(f'href="#{section}"') for section in ["expertise", "experience", "formation", "skills"]]
+if nav_order != sorted(nav_order):
+    errs.append("navigation order should follow the What I do, experience, education sequence")
+if html.count('class="language-meter"') != 4:
+    errs.append("communication section should show four language proficiency meters")
+if "Honest status" in html:
+    errs.append("removed Honest status section is still present")
+if 'href="https://wa.me/21695019701"' not in html:
+    errs.append("phone contact should open WhatsApp")
+if "#contact .work-panel{max-width:960px;margin:auto;text-align:center}" not in html:
+    errs.append("contact panel should be centered")
+if "--glow-x" not in html or "prefers-reduced-motion: reduce" not in html:
+    errs.append("pointer glow should respect reduced-motion settings")
+for logo in ["wazuh.svg", "thehive.svg", "cortex.svg", "misp.png", "groq.svg"]:
+    if not (root / "assets" / "logos" / logo).is_file():
+        errs.append(f"missing platform or tool logo: {logo}")
 
 print("\n".join(errs) or "all checks passed")
 sys.exit(1 if errs else 0)
